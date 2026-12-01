@@ -1,4 +1,10 @@
-"""Write the Release Notes From Real Life make.fun bounty entry."""
+"""Write the Release Notes From Real Life make.fun bounty entry.
+
+Output path fallback order:
+1. /output/entry.txt
+2. System temporary directory (entry.txt)
+3. ./output/entry.txt next to this script
+"""
 
 from pathlib import Path
 import tempfile
@@ -11,7 +17,10 @@ ENTRY_LINE = (
 
 def write_entry(line: str) -> Path:
     """Validate and write the single-line entry to /output/entry.txt with fallbacks."""
-    assert 1 <= len(line) <= 160, f"Entry must be 1 to 160 characters, got {len(line)}"
+    # Enforce the bounty's 1 to 160 character limit before writing.
+    assert 1 <= len(line) <= 160, (
+        f"Entry length {len(line)} is outside the allowed 1 to 160 character limit"
+    )
     assert line.strip(), "Entry must not be only whitespace"
 
     candidates = [
